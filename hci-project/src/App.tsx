@@ -36,25 +36,44 @@ function App() {
 export default App
 */
 
+// Keeping code above as a reference, it was default code upon creation
+
 import "./App.css";
 import Message from "./Message";
 import Button from "./components/Button";
 import SearchBar from "./components/SearchBar";
-//import Button2 from "./node_modules/bootstrap/js/src/button";
 
 function App() {
   return (
-    <div>
+    <div className="container mt-5">
       <Message />
-      <SearchBar type="rounded-btn" />
-      <button className="btn btn-primary">Search</button>
-      <Button onClick={() => console.log("Hello")}>Button 1</Button>
-      <Button color="secondary" onClick={() => console.log("Hello Again")}>
-        Button 2
-      </Button>
-      <Button type="rounded-btn-xl" onClick={() => console.log("Hello x3")}>
-        Button 3
-      </Button>
+      <SearchBar />
+      <div className="d-flex align-items-stretch gap-4">
+        {/*Left Column*/}
+        <div className="d-flex flex-column gap-3 flex-fill">
+          <Button size="w-100 h-100" onClick={() => console.log("1")}>
+            Button 1
+          </Button>
+          <Button size="w-100 h-100" onClick={() => console.log("2")}>
+            Button 2
+          </Button>
+        </div>
+        {/*Middle Column*/}
+        <div className="d-flex flex-column flex-fill" style={{ flex: 20 }}>
+          <Button size="w-100 h-100" onClick={() => console.log("3")}>
+            Button 3
+          </Button>
+        </div>
+        {/*Right Column*/}
+        <div className="d-flex flex-column gap-3 flex-fill">
+          <Button size="w-100 h-100" onClick={() => console.log("4")}>
+            Button 4
+          </Button>
+          <Button size="w-100 h-100" onClick={() => console.log("5")}>
+            Button 5
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

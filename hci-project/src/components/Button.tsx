@@ -3,20 +3,15 @@
 interface Props {
   children: string;
   color?: "primary" | "secondary" | "danger";
-  type?: "rounded-btn" | "rounded-btn-xl";
+  size?: string; //"btn-md" | "btn-xl";
   onClick: () => void;
 }
 
-const Button = ({
-  children,
-  color = "primary",
-  type = "rounded-btn",
-  onClick,
-}: Props) => {
+const Button = ({ children, color = "primary", size, onClick }: Props) => {
   return (
     <button
       type="button"
-      className={"btn btn-" + color + " " + type}
+      className={`btn btn-${color} ${size ?? ""} rounded-btn`}
       onClick={onClick}
     >
       {children}
