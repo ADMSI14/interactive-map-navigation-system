@@ -1,32 +1,19 @@
 // import React from "react";
 // import { useState } from "react";
 
-interface Props {
-  //children: string;
-  // color?: "primary" | "secondary" | "danger";
-  //type?: "rounded-btn" | "rounded-btn-xl";
-  // onClick: () => void;
-}
-
-// const [query, setQuery] = useState<string>("");
-
-// const handleSearch = () => {
-//   console.log("Searching for: ", query);
-// };
-
-/*
-value={query}
-  onChange={(e) => setQuery(e.target.value)}
-*/
-
 // Keeping code above as a reference, it was default code upon creation
 
-const SearchBar = ({}: Props) => {
+interface Props {
+  placeholder?: string;
+  searchButtonLabel?: string;
+}
+
+const SearchBar = ({ placeholder = "Search...", searchButtonLabel = "Search" }: Props) => {
   return (
     <div className="container mt-4">
       <div className="input-group">
-        <input type="text" className="form-control" placeholder="Search..." />
-        <button className="btn btn-primary">Search</button>
+        <input type="text" className="form-control" placeholder={placeholder} />
+        <button className="btn btn-primary">{searchButtonLabel}</button>
       </div>
     </div>
   );
