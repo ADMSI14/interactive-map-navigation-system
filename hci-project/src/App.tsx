@@ -52,6 +52,8 @@ const translations = {
     feedback: "Feedback",
     searchPlaceholder: "Search...",
     searchButton: "Search",
+    faqTitle: "FAQ",
+    faqPlaceholder: "Frequently asked questions will appear here.",
   },
   fr: {
     labs: "Laboratoires",
@@ -61,6 +63,8 @@ const translations = {
     feedback: "Commentaires",
     searchPlaceholder: "Rechercher...",
     searchButton: "Rechercher",
+    faqTitle: "FAQ",
+    faqPlaceholder: "Les questions fréquentes apparaîtront ici.",
   },
 } as const;
 
@@ -119,6 +123,11 @@ function App() {
           </Button>
         </div>
       </div>
+
+      <section className="faq-placeholder mt-5 py-4">
+        <h2 className="h5 mb-3">{t.faqTitle}</h2>
+        <p className="text-muted mb-0">{t.faqPlaceholder}</p>
+      </section>
     </div>
   );
 }
