@@ -75,7 +75,7 @@ function App() {
   const t = translations[lang];
 
   return (
-    <div className="container mt-5">
+    <div className="container mt-3">
       <div className="d-flex justify-content-between align-items-center mb-2" style={{ position: "relative" }}>
         <div style={{ flex: 1 }} />
         <img src="/logo.png" alt="Logo" className="app-logo" style={{ flex: "0 0 auto" }} />
@@ -97,7 +97,7 @@ function App() {
         </div>
       </div>
       <SearchBar placeholder={t.searchPlaceholder} searchButtonLabel={t.searchButton} />
-      <div className="d-flex align-items-stretch gap-4">
+      <div className="buttons-grid d-flex align-items-stretch gap-4">
         {/*Left Column*/}
         <div className="d-flex flex-column gap-3 flex-fill">
           <Button size="w-100 h-100" onClick={() => console.log("1")}>
@@ -124,7 +124,7 @@ function App() {
         </div>
       </div>
 
-      <section className="faq-placeholder mt-5 py-4">
+      <section className="faq-placeholder py-2">
         <h2 className="h5 mb-3">{t.faqTitle}</h2>
         <p className="text-muted mb-0">{t.faqPlaceholder}</p>
       </section>

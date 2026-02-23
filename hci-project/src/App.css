@@ -47,23 +47,51 @@
 */
 
 .app-logo {
-  max-height: 170px;
+  max-height: 120px;
   width: auto;
-  margin: 0 auto 1rem auto;
+  margin: 0 auto 0.5rem auto;
   display: block;
 }
 
 .faq-placeholder {
   border-top: 1px solid #dee2e6;
-  padding-top: 1rem;
+  padding-top: 0.75rem;
+  margin-top: 3rem;
+}
+
+.buttons-grid {
+  max-height: 95vh;
+  min-height: 0;
+  margin-top: 3rem;
 }
 
 .btn.rounded-btn {
-  border-radius: 25px;
-  padding: 10px 25px;
-  margin: 10px;
-  border: 3px solid black;
+  border-radius: 16px;
+  padding: 2.5rem 2.75rem;
+  margin: 0;
+  border: 2px solid #1a1a1a;
   background-color: red;
+  color: #fff;
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn.rounded-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  background-color: #a81830;
+  color: #fff;
+}
+
+.btn.rounded-btn:active {
+  transform: translateY(0);
+}
+
+.btn.rounded-btn:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
 }
 
 .btn-md {

@@ -10,7 +10,7 @@ interface Props {
 
 const SearchBar = ({ placeholder = "Search...", searchButtonLabel = "Search" }: Props) => {
   return (
-    <div className="container mt-4">
+    <div className="container mt-2">
       <div className="input-group">
         <input type="text" className="form-control" placeholder={placeholder} />
         <button className="btn btn-primary">{searchButtonLabel}</button>
