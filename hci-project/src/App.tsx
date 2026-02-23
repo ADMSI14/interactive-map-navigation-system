@@ -39,14 +39,13 @@ export default App
 // Keeping code above as a reference, it was default code upon creation
 
 import "./App.css";
-import Message from "./Message";
 import Button from "./components/Button";
 import SearchBar from "./components/SearchBar";
 
 function App() {
   return (
     <div className="container mt-5">
-      <Message />
+      <img src="/logo.png" alt="Logo" className="app-logo" />
       <SearchBar />
       <div className="d-flex align-items-stretch gap-4">
         {/*Left Column*/}

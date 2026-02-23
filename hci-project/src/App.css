@@ -46,6 +46,13 @@
 /* Keeping code above as a reference, it was default code upon creation
 */
 
+.app-logo {
+  max-height: 170px;
+  width: auto;
+  margin: 0 auto 1rem auto;
+  display: block;
+}
+
 .btn.rounded-btn {
   border-radius: 25px;
   padding: 10px 25px;
