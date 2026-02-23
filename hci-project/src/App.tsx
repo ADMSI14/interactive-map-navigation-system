@@ -51,25 +51,25 @@ function App() {
         {/*Left Column*/}
         <div className="d-flex flex-column gap-3 flex-fill">
           <Button size="w-100 h-100" onClick={() => console.log("1")}>
-            Button 1
+            Labs
           </Button>
           <Button size="w-100 h-100" onClick={() => console.log("2")}>
-            Button 2
+            Professors
           </Button>
         </div>
         {/*Middle Column*/}
         <div className="d-flex flex-column flex-fill" style={{ flex: 20 }}>
           <Button size="w-100 h-100" onClick={() => console.log("3")}>
-            Button 3
+            Map
           </Button>
         </div>
         {/*Right Column*/}
         <div className="d-flex flex-column gap-3 flex-fill">
           <Button size="w-100 h-100" onClick={() => console.log("4")}>
-            Button 4
+            Co-op
           </Button>
           <Button size="w-100 h-100" onClick={() => console.log("5")}>
-            Button 5
+            Feedback
           </Button>
         </div>
       </div>
