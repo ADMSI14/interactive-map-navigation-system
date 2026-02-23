@@ -50,6 +50,7 @@ const translations = {
     map: "Map",
     coop: "Co-op",
     feedback: "Feedback",
+    events: "Events",
     searchPlaceholder: "Search...",
     searchButton: "Search",
     faqTitle: "FAQ",
@@ -61,6 +62,7 @@ const translations = {
     map: "Carte",
     coop: "Co-op",
     feedback: "Commentaires",
+    events: "Événements",
     searchPlaceholder: "Rechercher...",
     searchButton: "Rechercher",
     faqTitle: "FAQ",
@@ -108,9 +110,12 @@ function App() {
           </Button>
         </div>
         {/*Middle Column*/}
-        <div className="d-flex flex-column flex-fill" style={{ flex: 20 }}>
-          <Button size="w-100 h-100" onClick={() => console.log("3")}>
+        <div className="d-flex flex-column gap-3 flex-fill" style={{ flex: 20 }}>
+          <Button size="w-100 h-100 flex-grow-1" onClick={() => console.log("3")}>
             {t.map}
+          </Button>
+          <Button size="w-100 btn-sm-grid" onClick={() => console.log("6")}>
+            {t.feedback}
           </Button>
         </div>
         {/*Right Column*/}
@@ -119,7 +124,7 @@ function App() {
             {t.coop}
           </Button>
           <Button size="w-100 h-100" onClick={() => console.log("5")}>
-            {t.feedback}
+            {t.events}
           </Button>
         </div>
       </div>

@@ -94,6 +94,12 @@
   outline-offset: 2px;
 }
 
+.btn.rounded-btn.btn-sm-grid {
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+
 .btn-md {
   height: 200px;
   width: 200px;
