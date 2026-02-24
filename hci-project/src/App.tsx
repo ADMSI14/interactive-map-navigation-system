@@ -24,15 +24,26 @@ function App() {
   const [showTimeoutModal, setShowTimeoutModal] = useState(false);
   const [countdown, setCountdown] = useState(KIOSK_TIMEOUT_COUNTDOWN_SECONDS);
   const lastActivityRef = useRef(Date.now());
+  const [tick, setTick] = useState(0);
   const t = translations[lang];
 
   useEffect(() => {
     const updateActivity = () => {
       lastActivityRef.current = Date.now();
     };
-    const events = ["mousedown", "mousemove", "keydown", "scroll", "touchstart"];
-    events.forEach((e) => window.addEventListener(e, updateActivity));
-    return () => events.forEach((e) => window.removeEventListener(e, updateActivity));
+    window.addEventListener("mousedown", updateActivity);
+    window.addEventListener("keydown", updateActivity);
+    window.addEventListener("touchstart", updateActivity);
+    return () => {
+      window.removeEventListener("mousedown", updateActivity);
+      window.removeEventListener("keydown", updateActivity);
+      window.removeEventListener("touchstart", updateActivity);
+    };
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 1000);
+    return () => clearInterval(id);
   }, []);
 
   const resetToHome = () => {
@@ -43,17 +54,18 @@ function App() {
   };
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const elapsed = (Date.now() - lastActivityRef.current) / 1000;
-      if (showTimeoutModal) {
-        setCountdown((c) => (c <= 0 ? 0 : c - 1));
-      } else if (elapsed >= KIOSK_INACTIVITY_SECONDS) {
-        setShowTimeoutModal(true);
-        setCountdown(KIOSK_TIMEOUT_COUNTDOWN_SECONDS);
-      }
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [showTimeoutModal]);
+    if (page === "home") {
+      setShowTimeoutModal(false);
+      return;
+    }
+    const elapsed = (Date.now() - lastActivityRef.current) / 1000;
+    if (showTimeoutModal) {
+      setCountdown((c) => (c <= 0 ? 0 : c - 1));
+    } else if (elapsed >= KIOSK_INACTIVITY_SECONDS) {
+      setShowTimeoutModal(true);
+      setCountdown(KIOSK_TIMEOUT_COUNTDOWN_SECONDS);
+    }
+  }, [tick, page, showTimeoutModal]);
 
   useEffect(() => {
     if (showTimeoutModal && countdown === 0) {
