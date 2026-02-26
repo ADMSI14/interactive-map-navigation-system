@@ -1,14 +1,50 @@
+<<<<<<< Updated upstream
 /*
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+=======
+import { useState, useRef, useEffect } from "react";
+import "./App.css";
+import { translations, type Lang } from "./translations";
+import {
+  KIOSK_INACTIVITY_SECONDS,
+  KIOSK_TIMEOUT_COUNTDOWN_SECONDS,
+} from "./config";
+import {
+  KioskLayout,
+  type PageId,
+  type ViewId,
+} from "./components/KioskLayout";
+import { Home } from "./components/Home";
+import { Wayfinding } from "./components/Wayfinding";
+import { Faq } from "./components/Faq";
+import { Notices } from "./components/Notices";
+import { Events } from "./components/Events";
+import { Labs } from "./components/Labs";
+import { People } from "./components/People";
+import { Coop } from "./components/Coop";
+import { Feedback } from "./components/Feedback";
+
+function tabForView(view: ViewId): PageId {
+  if (
+    view === "labs" ||
+    view === "professors" ||
+    view === "coop" ||
+    view === "feedback"
+  )
+    return "home";
+  return view;
+}
+>>>>>>> Stashed changes
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
+<<<<<<< Updated upstream
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
@@ -29,6 +65,42 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
+=======
+      <KioskLayout
+        currentPage={tabForView(page)}
+        onNavigate={(p: PageId) => setPage(p)}
+        lang={lang}
+        onLangChange={setLang}
+        t={t}
+      >
+        {page === "home" && <Home t={t} onNavigate={setPage} />}
+        {page === "wayfinding" && <Wayfinding t={t} />}
+        {page === "faq" && <Faq t={t} />}
+        {page === "notices" && <Notices t={t} />}
+        {page === "events" && <Events t={t} />}
+        {page === "labs" && <Labs t={t} onNavigate={setPage} />}
+        {page === "professors" && <People t={t} onNavigate={setPage} />}
+        {page === "coop" && <Coop t={t} onNavigate={setPage} />}
+        {page === "feedback" && <Feedback t={t} onNavigate={setPage} />}
+      </KioskLayout>
+      {showTimeoutModal && (
+        <div className="kiosk-modal-overlay">
+          <div className="kiosk-modal">
+            <h3 className="kiosk-modal-title">{t.timeout.title}</h3>
+            <p className="kiosk-modal-body">
+              {t.timeout.message.replace("{seconds}", String(countdown))}
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleNeedMoreTime}
+            >
+              {t.timeout.needMoreTime}
+            </button>
+          </div>
+        </div>
+      )}
+>>>>>>> Stashed changes
     </>
   )
 }
