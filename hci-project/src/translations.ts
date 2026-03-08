@@ -72,9 +72,6 @@ export const translations = {
         { id: "1", name: "Dr. Jane Smith", role: "Professor", office: "ITC 234", email: "jane.smith@unb.ca" },
         { id: "2", name: "John Doe", role: "Lab Instructor", office: "ITC 215", email: "john.doe@unb.ca" },
         { id: "3", name: "CS Front Desk", role: "Administration", office: "ITC 101", email: "cs@unb.ca" },
-        { id: "4", name: "Shadi Aljendi", role: "Assistant Teaching Professor", office: "GE 121", email: "shadi.aljendi@unb.ca" },
-        { id: "5", name: "Vikki Babic P.Eng.", role: "Innovation Director, SPECTRAL", office: "N/A", email: "vikki.babic@unb.ca" },
-        { id: "6", name: "Scott Bateman", role: "Associate Professor", office: "GC 128C", email: "scottb@unb.ca" },
       ],
     },
     coop: {
@@ -174,9 +171,6 @@ export const translations = {
         { id: "1", name: "Dre Jane Smith", role: "Professeure", office: "ITC 234", email: "jane.smith@unb.ca" },
         { id: "2", name: "John Doe", role: "Instructeur de labo", office: "ITC 215", email: "john.doe@unb.ca" },
         { id: "3", name: "Réception CS", role: "Administration", office: "ITC 101", email: "cs@unb.ca" },
-        { id: "4", name: "Shadi Aljendi", role: "Professeur Assistant", office: "GE 121", email: "shadi.aljendi@unb.ca" },
-        { id: "5", name: "Vikki Babic P.Eng.", role: "Directrice Innovation, SPECTRAL", office: "N/A", email: "vikki.babic@unb.ca" },
-        { id: "6", name: "Scott Bateman", role: "Professor Agrégé", office: "GC 128C", email: "scottb@unb.ca" },
       ],
     },
     coop: {
