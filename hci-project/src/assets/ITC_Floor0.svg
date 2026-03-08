@@ -1,0 +1,47 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1181" height="721" viewBox="0 0 1181 721">
+  <g>
+    <!-- Left column offices (& stairs) -->
+    <path d="M 260 280 L 260 299.8 L 240 320.2 L 240 340 L 160 340 L 160 280 Z" fill="#ffffff" stroke="#000000"/> <!-- 323 -->
+    <path d="M 240 340 L 240 359.8 L 260 376 L 260 400 L 160 400 L 160 340 Z" fill="#ffffff" stroke="#000000"/> <!-- 322 -->
+    <rect x="160" y="400" width="80" height="60" fill="#ffffff" stroke="#000000"/> <!-- 321 -->
+    <rect x="160" y="460" width="80" height="60" fill="#ffffff" stroke="#000000"/> <!-- 320 -->
+    <rect x="160" y="520" width="80" height="60" fill="#ffffff" stroke="#000000"/> <!-- 319 -->
+    <path d="M 240 580 L 240 599.8 L 260 616 L 260 640 L 160 640 L 160 580 Z" fill="#ffffff" stroke="#000000"/> <!-- 318 -->
+    <rect x="160" y="640" width="160" height="80" fill="#ffffff" stroke="#000000"/> <!-- bottom stairs -->
+
+    <!-- Elevator -->
+    <rect x="320" y="240" width="60" height="40" fill="#ffffff" stroke="#000000"/> <!-- elevator -->
+    <rect x="380" y="240" width="60" height="40" fill="#ffffff" stroke="#000000"/> <!-- beside elevator -->
+
+    <!-- Washrooms -->
+    <path d="M 460 180 L 500 180 L 500 280 L 440 280 L 440 200 Z" fill="#ffffff" stroke="#000000"/> <!-- men's wash -->
+    <path d="M 200 180 L 200 280 L 260 280 L 260 200 L 240 180 Z" fill="#ffffff" stroke="#000000"/> <!-- women's wash -->
+
+    <!-- Right column rooms -->
+    <path d="M 320 280 L 520 280 L 520 380 L 360 380 L 360 320 L 320 320 Z" fill="#ffffff" stroke="#000000"/> <!-- 314 -->
+    <rect x="320" y="320" width="40" height="60" fill="#ffffff" stroke="#000000"/> <!-- 314 side room -->
+    <rect x="320" y="380" width="200" height="120" fill="#ffffff" stroke="#000000"/> <!-- 315 -->
+    <rect x="320" y="500" width="160" height="40" fill="#ffffff" stroke="#000000"/> <!-- 316 -->
+    <rect x="480" y="500" width="40" height="40" fill="#ffffff" stroke="#000000"/> <!-- 316 back -->
+    <rect x="320" y="540" width="200" height="180" fill="#ffffff" stroke="#000000"/> <!-- 317 -->
+
+    <!-- Service desk -->
+    <rect x="220" y="0" width="100" height="80" fill="#ffffff" stroke="#000000"/> <!-- top left -->
+    <rect x="320" y="0" width="60" height="80" fill="#ffffff" stroke="#000000"/> <!-- top middle -->
+    <rect x="380" y="0" width="100" height="80" fill="#ffffff" stroke="#000000"/> <!-- 304 -->
+    <path d="M 220 80 L 480 80 L 480 120 L 420.2 120 L 420.2 160 L 381.2 180 L 318.8 180 L 279.8 160 L 279.8 120 L 220 120 Z" fill="#ffffff" stroke="#000000"/> <!-- service desk -->
+    
+    <!-- Top Hallway -->
+    <rect x="480" y="80" width="100" height="40" fill="#ffffff" stroke="#000000"/> <!-- by hallway seats -->
+    <rect x="580" y="80" width="220" height="40" fill="#ffffff" stroke="#000000"/> <!-- hallway seats -->
+
+    <!-- Top Exit -->
+    <rect x="160" y="80" width="60" height="40" fill="#ffffff" stroke="#000000"/> <!-- top entrance -->
+    <path d="M 160 120 L 180 120 L 180 180 L 0 180 L 0 80 L 160 80 Z" fill="#ffffff" stroke="#000000"/> <!-- by top exit -->
+
+    <!-- Simple lines -->
+    <path d="M 180 180 L 200 180" fill="none" stroke="#000000"/> <!-- wall by exit -->
+    <path d="M 500 180 L 800 180" fill="none" stroke="#000000"/> <!-- wall by hall seats -->
+  </g>
+</svg>

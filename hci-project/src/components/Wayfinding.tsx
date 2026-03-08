@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { getRooms, getPeople, getClasses, getMapData } from "../data/mockData";
-import { BuildingMap } from "./BuildingMap";
+//import { BuildingMap } from "./BuildingMap";
+import FloorMap from "./FloorMap";
 import { AccessIcon } from "./AccessIcon";
 import type { translations } from "../translations";
 import type { Lang } from "../translations";
@@ -13,7 +14,7 @@ interface WayfindingProps {
 
 function getRoomName(
   item: { name?: string; room?: string; office?: string; _type: string },
-  type: string
+  type: string,
 ): string | null {
   if (type === "room") return item.name ?? null;
   if (type === "class") return item.room ?? null;
@@ -21,7 +22,9 @@ function getRoomName(
   return null;
 }
 
-function canShowOnMap(roomName: string | null): roomName is keyof typeof mapRooms {
+function canShowOnMap(
+  roomName: string | null,
+): roomName is keyof typeof mapRooms {
   return Boolean(roomName && mapRooms[roomName as keyof typeof mapRooms]);
 }
 
@@ -71,13 +74,18 @@ export function Wayfinding({ t }: WayfindingProps) {
     const roomName = getRoomName(item, item._type);
     if (canShowOnMap(roomName)) {
       setDestinationRoom(roomName);
-      setDestinationAccessCard(item._type === "class" && item.accessCardRequired === true);
+      setDestinationAccessCard(
+        item._type === "class" && item.accessCardRequired === true,
+      );
     }
   };
 
   return (
     <div className="wayfinding-screen">
-      <BuildingMap destinationRoom={destinationRoom} />
+      <FloorMap
+        destinationRoom={destinationRoom}
+        onClick={(roomId: string) => setDestinationRoom(roomId)}
+      />
       <div className="wayfinding-overlay">
         {destinationRoom && (
           <p className="direction-hint">
@@ -102,7 +110,9 @@ export function Wayfinding({ t }: WayfindingProps) {
         {search.trim() && (
           <div className="results-panel overlay-panel">
             {allItems.length === 0 ? (
-              <p className="no-results">{w.noResults} &quot;{search}&quot;</p>
+              <p className="no-results">
+                {w.noResults} &quot;{search}&quot;
+              </p>
             ) : (
               <ul className="results-list">
                 {allItems.map((item) => (
@@ -114,22 +124,26 @@ export function Wayfinding({ t }: WayfindingProps) {
                     >
                       {item._type === "room" && (
                         <>
-                          <strong>{item.name}</strong> — {item.description} ({w.floor} {item.floor}, {item.building})
+                          <strong>{item.name}</strong> — {item.description} (
+                          {w.floor} {item.floor}, {item.building})
                         </>
                       )}
                       {item._type === "class" && (
                         <>
-                          <strong>{item.code}</strong> {item.title} — {item.room}, {item.time}
-                          {"accessCardRequired" in item && item.accessCardRequired && (
-                            <span className="access-badge">
-                              <AccessIcon /> {w.accessRequired}
-                            </span>
-                          )}
+                          <strong>{item.code}</strong> {item.title} —{" "}
+                          {item.room}, {item.time}
+                          {"accessCardRequired" in item &&
+                            item.accessCardRequired && (
+                              <span className="access-badge">
+                                <AccessIcon /> {w.accessRequired}
+                              </span>
+                            )}
                         </>
                       )}
                       {item._type === "person" && (
                         <>
-                          <strong>{item.name}</strong> — {item.role}, {w.office}: {item.office}
+                          <strong>{item.name}</strong> — {item.role}, {w.office}
+                          : {item.office}
                         </>
                       )}
                     </button>

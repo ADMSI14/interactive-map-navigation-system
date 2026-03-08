@@ -714,3 +714,18 @@ border-color: black;
   align-items: center;
   justify-content: center;
 }
+
+{/* animated pathing */}
+.nav-path {
+  animation: flow 1s linear infinite;
+  filter: drop-shadow(0 0 4px var(--kiosk-accent));
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -14;
+  }
+}
