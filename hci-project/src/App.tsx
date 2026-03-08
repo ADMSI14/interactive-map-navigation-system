@@ -1,8 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
 import { translations, type Lang } from "./translations";
-import { KIOSK_INACTIVITY_SECONDS, KIOSK_TIMEOUT_COUNTDOWN_SECONDS } from "./config";
-import { KioskLayout, type PageId, type ViewId } from "./components/KioskLayout";
+import {
+  KIOSK_INACTIVITY_SECONDS,
+  KIOSK_TIMEOUT_COUNTDOWN_SECONDS,
+} from "./config";
+import {
+  KioskLayout,
+  type PageId,
+  type ViewId,
+} from "./components/KioskLayout";
 import { Home } from "./components/Home";
 import { Wayfinding } from "./components/Wayfinding";
 import { Faq } from "./components/Faq";
@@ -14,7 +21,13 @@ import { Coop } from "./components/Coop";
 import { Feedback } from "./components/Feedback";
 
 function tabForView(view: ViewId): PageId {
-  if (view === "labs" || view === "professors" || view === "coop" || view === "feedback") return "home";
+  if (
+    view === "labs" ||
+    view === "professors" ||
+    view === "coop" ||
+    view === "feedback"
+  )
+    return "home";
   return view;
 }
 
@@ -105,7 +118,11 @@ function App() {
             <p className="kiosk-modal-body">
               {t.timeout.message.replace("{seconds}", String(countdown))}
             </p>
-            <button type="button" className="btn btn-primary" onClick={handleNeedMoreTime}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={handleNeedMoreTime}
+            >
               {t.timeout.needMoreTime}
             </button>
           </div>
