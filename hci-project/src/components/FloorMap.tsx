@@ -15,7 +15,22 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
   const stroke = "#000000";
 
   // Calculate navigation path
-  const pathNodes = destinationRoom ? findPath("kiosk", destinationRoom) : [];
+  const roomToNode: Record<string, string> = {
+    "314": "n314",
+    "315": "n315",
+    "316": "n316",
+    "317": "n317",
+    "323": "n323",
+    "322": "n322",
+    "321": "n321",
+    "320": "n320",
+    "319": "n319",
+    "318": "n318",
+  };
+
+  const targetNode = destinationRoom ? roomToNode[destinationRoom] : null;
+
+  const pathNodes = targetNode ? findPath("kiosk", targetNode) : [];
 
   const pathD = pathNodes
     .map((node, i) =>
