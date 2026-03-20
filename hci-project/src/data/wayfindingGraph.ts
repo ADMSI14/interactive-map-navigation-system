@@ -30,6 +30,7 @@ export const nodes: Record<string, Node> = {
 };
 */
 
+/*
 export const nodes = {
   kiosk: { id: "kiosk", x: 290, y: 180, neighbors: ["hall-top"] },
   // kiosk x290 y180
@@ -60,6 +61,370 @@ export const nodes = {
 
   stairs: { id: "stairs", x: 290, y: 640, neighbors: ["hall-left-bottom"] }
 };
+*/
+
+const SCALE_X = 1181 / 600; // replace 600 with your draw.io width
+const SCALE_Y = 721 / 400;  // replace 400 with your draw.io height
+
+export const nodes = {
+  "2": {
+    "id": "2",
+    "x": 180,
+    "y": 115,
+    "neighbors": []
+  },
+  "hall-left-a": {
+    "id": "hall-left-a",
+    "x": 15,
+    "y": 70,
+    "neighbors": [
+      "hall-left-b",
+      "exit-lot-b"
+    ]
+  },
+  "hall-left-b": {
+    "id": "hall-left-b",
+    "x": 65,
+    "y": 70,
+    "neighbors": [
+      "hall-left-c",
+      "hall-left-a"
+    ]
+  },
+  "hall-mid-a": {
+    "id": "hall-mid-a",
+    "x": 105,
+    "y": 130,
+    "neighbors": [
+      "hall-main-a",
+      "hall-mid-b",
+      "womens-wash",
+      "kiosk",
+      "hall-left-c"
+    ]
+  },
+  "hall-mid-c": {
+    "id": "hall-mid-c",
+    "x": 225,
+    "y": 130,
+    "neighbors": [
+      "hall-mid-b",
+      "hall-right-a",
+      "mens-wash"
+    ]
+  },
+  "hall-right-a": {
+    "id": "hall-right-a",
+    "x": 225,
+    "y": 70,
+    "neighbors": [
+      "hall-mid-c",
+      "hall-right-b"
+    ]
+  },
+  "hall-right-f": {
+    "id": "hall-right-f",
+    "x": 585,
+    "y": 70,
+    "neighbors": [
+      "hall-right-e"
+    ]
+  },
+  "hall-mid-b": {
+    "id": "hall-mid-b",
+    "x": 165,
+    "y": 130,
+    "neighbors": [
+      "hall-mid-a",
+      "hall-mid-c",
+      "elevator"
+    ]
+  },
+  "elevator": {
+    "id": "elevator",
+    "x": 165,
+    "y": 160,
+    "neighbors": [
+      "hall-mid-b"
+    ]
+  },
+  "314": {
+    "id": "314",
+    "x": 135,
+    "y": 220,
+    "neighbors": [
+      "hall-main-a"
+    ]
+  },
+  "hall-main-a": {
+    "id": "hall-main-a",
+    "x": 105,
+    "y": 220,
+    "neighbors": [
+      "hall-mid-a",
+      "314",
+      "hall-main-b"
+    ]
+  },
+  "323": {
+    "id": "323",
+    "x": 55,
+    "y": 250,
+    "neighbors": [
+      "hall-main-b"
+    ]
+  },
+  "322": {
+    "id": "322",
+    "x": 55,
+    "y": 270,
+    "neighbors": [
+      "hall-main-c"
+    ]
+  },
+  "321": {
+    "id": "321",
+    "x": 55,
+    "y": 370,
+    "neighbors": [
+      "hall-main-d"
+    ]
+  },
+  "320": {
+    "id": "320",
+    "x": 55,
+    "y": 390,
+    "neighbors": [
+      "hall-main-e"
+    ]
+  },
+  "319": {
+    "id": "319",
+    "x": 55,
+    "y": 490,
+    "neighbors": [
+      "hall-main-f"
+    ]
+  },
+  "318": {
+    "id": "318",
+    "x": 55,
+    "y": 510,
+    "neighbors": [
+      "hall-main-g"
+    ]
+  },
+  "stairs-entry": {
+    "id": "stairs-entry",
+    "x": 105,
+    "y": 560,
+    "neighbors": [
+      "hall-main-g",
+      "stairs-up-b"
+    ]
+  },
+  "hall-main-d": {
+    "id": "hall-main-d",
+    "x": 105,
+    "y": 370,
+    "neighbors": [
+      "hall-main-c",
+      "321",
+      "hall-main-e"
+    ]
+  },
+  "hall-main-e": {
+    "id": "hall-main-e",
+    "x": 105,
+    "y": 390,
+    "neighbors": [
+      "320",
+      "hall-main-d",
+      "315",
+      "hall-main-f"
+    ]
+  },
+  "hall-main-f": {
+    "id": "hall-main-f",
+    "x": 105,
+    "y": 490,
+    "neighbors": [
+      "hall-main-e",
+      "317",
+      "319",
+      "hall-main-g"
+    ]
+  },
+  "hall-main-g": {
+    "id": "hall-main-g",
+    "x": 105,
+    "y": 510,
+    "neighbors": [
+      "318",
+      "hall-main-f",
+      "stairs-entry"
+    ]
+  },
+  "womens-wash": {
+    "id": "womens-wash",
+    "x": 75,
+    "y": 130,
+    "neighbors": [
+      "hall-mid-a"
+    ]
+  },
+  "mens-wash": {
+    "id": "mens-wash",
+    "x": 255,
+    "y": 130,
+    "neighbors": [
+      "hall-mid-c"
+    ]
+  },
+  "317": {
+    "id": "317",
+    "x": 135,
+    "y": 490,
+    "neighbors": [
+      "hall-main-f"
+    ]
+  },
+  "stairs-up-b": {
+    "id": "stairs-up-b",
+    "x": 105,
+    "y": 620,
+    "neighbors": [
+      "stairs-entry",
+      "exit-path",
+      "stairs-up-a"
+    ]
+  },
+  "stairs-up-a": {
+    "id": "stairs-up-a",
+    "x": 0,
+    "y": 620,
+    "neighbors": [
+      "stairs-up-b"
+    ]
+  },
+  "exit-path": {
+    "id": "exit-path",
+    "x": 105,
+    "y": 640,
+    "neighbors": [
+      "stairs-up-b"
+    ]
+  },
+  "exit-lot-b": {
+    "id": "exit-lot-b",
+    "x": 15,
+    "y": 40,
+    "neighbors": [
+      "hall-left-a",
+      "exit-lot-a"
+    ]
+  },
+  "exit-lot-a": {
+    "id": "exit-lot-a",
+    "x": 15,
+    "y": 0,
+    "neighbors": [
+      "exit-lot-b"
+    ]
+  },
+  "hall-right-e": {
+    "id": "hall-right-e",
+    "x": 505,
+    "y": 70,
+    "neighbors": [
+      "hall-right-d",
+      "hall-seats-1f",
+      "hall-right-f"
+    ]
+  },
+  "hall-seats-1f": {
+    "id": "hall-seats-1f",
+    "x": 505,
+    "y": 40,
+    "neighbors": [
+      "hall-right-e"
+    ]
+  },
+  "315": {
+    "id": "315",
+    "x": 135,
+    "y": 390,
+    "neighbors": [
+      "hall-main-e"
+    ]
+  },
+  "kiosk": {
+    "id": "kiosk",
+    "x": 105,
+    "y": 95,
+    "neighbors": [
+      "hall-mid-a",
+      "hall-left-c"
+    ]
+  },
+  "hall-main-b": {
+    "id": "hall-main-b",
+    "x": 105,
+    "y": 250,
+    "neighbors": [
+      "hall-main-a",
+      "hall-main-c",
+      "323"
+    ]
+  },
+  "hall-main-c": {
+    "id": "hall-main-c",
+    "x": 105,
+    "y": 270,
+    "neighbors": [
+      "hall-main-b",
+      "322",
+      "hall-main-d"
+    ]
+  },
+  "hall-right-b": {
+    "id": "hall-right-b",
+    "x": 265,
+    "y": 70,
+    "neighbors": [
+      "hall-right-a",
+      "hall-right-c"
+    ]
+  },
+  "hall-right-c": {
+    "id": "hall-right-c",
+    "x": 345,
+    "y": 70,
+    "neighbors": [
+      "hall-right-d",
+      "hall-right-b"
+    ]
+  },
+  "hall-right-d": {
+    "id": "hall-right-d",
+    "x": 425,
+    "y": 70,
+    "neighbors": [
+      "hall-right-e",
+      "hall-right-c"
+    ]
+  },
+  "hall-left-c": {
+    "id": "hall-left-c",
+    "x": 105,
+    "y": 70,
+    "neighbors": [
+      "hall-left-b",
+      "kiosk",
+      "hall-mid-a"
+    ]
+  }
+}
 
 function distance(a: Node, b: Node) {
   return Math.hypot(a.x - b.x, a.y - b.y);
