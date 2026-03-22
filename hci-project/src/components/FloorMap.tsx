@@ -9,6 +9,9 @@ interface FloorMapProps {
 const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
   const stroke = "#000000";
 
+  //const SCALE_X = 1181 / 600;
+  //const SCALE_Y = 721 / 700;
+
   // Highlight selected room
   const roomFill = (id: string) =>
     destinationRoom === id ? "var(--kiosk-accent)" : "#ffffff";
@@ -40,16 +43,30 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
 
   const pathD = pathNodes
     .map((node, i) =>
-      i === 0 ? `M ${node.x} ${node.y}` : `L ${node.x} ${node.y}`,
+      i === 0
+        ? `M ${node.x + 185} ${node.y + 80}`
+        : `L ${node.x + 185} ${node.y + 80}`,
     )
     .join(" ");
+
+  /*
+  const pathD = pathNodes
+    .map((node, i) => {
+      const x = node.x * SCALE_X;
+      const y = node.y * SCALE_Y;
+      return i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`;
+    })
+    .join(" ");
+    */
 
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="1181"
-      height="721"
-      viewBox="0 0 1181 721"
+      //width="1181"
+      //height="721"
+      viewBox="0 0 801 721"
+      preserveAspectRatio="xMidYMid meet"
+      style={{ width: "90%", height: "90%" }}
     >
       {/* Walls */}
       <path d="M 180 180 L 200 180" fill="none" stroke={stroke} />
@@ -61,6 +78,9 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
           pointer = clickable
           not-allowed = no path
         */}
+
+        {/* TEMPORY BOX FOR TESTING */}
+        {/*}<rect x={0} y={0} width={801} height={721} stroke={stroke} />*/}
 
         {/* Left column + stairs */}
         <path
@@ -350,8 +370,8 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
       {pathNodes.map((node, i) => (
         <circle
           key={i}
-          cx={node.x}
-          cy={node.y}
+          cx={node.x + 185} // cx={node.x * SCALE_X}
+          cy={node.y + 80} // cy={node.y * SCALE_Y}
           r={4}
           fill="var(--kiosk-accent)"
         />

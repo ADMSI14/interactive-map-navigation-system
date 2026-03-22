@@ -729,3 +729,19 @@ border-color: black;
     stroke-dashoffset: -14;
   }
 }
+
+.wayfinding-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.map-container {
+  position: absolute;
+  inset: 0; /* fills screen */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

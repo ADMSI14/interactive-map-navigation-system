@@ -63,8 +63,8 @@ export const nodes = {
 };
 */
 
-const SCALE_X = 1181 / 600; // replace 600 with your draw.io width
-const SCALE_Y = 721 / 400;  // replace 400 with your draw.io height
+// const SCALE_X = 1121 / 600; // replace 600 with your draw.io width
+// const SCALE_Y = 721 / 400;  // replace 400 with your draw.io height
 
 export const nodes = {
   "2": {

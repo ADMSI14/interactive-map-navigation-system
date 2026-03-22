@@ -82,10 +82,12 @@ export function Wayfinding({ t }: WayfindingProps) {
 
   return (
     <div className="wayfinding-screen">
-      <FloorMap
-        destinationRoom={destinationRoom}
-        onClick={(roomId: string) => setDestinationRoom(roomId)}
-      />
+      <div className="map-container">
+        <FloorMap
+          destinationRoom={destinationRoom}
+          onClick={(roomId: string) => setDestinationRoom(roomId)}
+        />
+      </div>
       <div className="wayfinding-overlay">
         {destinationRoom && (
           <p className="direction-hint">
