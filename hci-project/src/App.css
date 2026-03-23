@@ -740,7 +740,6 @@ border-color: black;
 .map-container {
   position: absolute;
   inset: 0; /* fills screen */
-
   display: flex;
   justify-content: center;
   align-items: center;

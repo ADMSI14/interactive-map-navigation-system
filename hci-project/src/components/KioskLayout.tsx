@@ -2,23 +2,24 @@ import type { ReactNode } from "react";
 import { type Lang, translations } from "../translations";
 
 const PAGES = [
-  { id: "home", icon: "⌂" },
-  { id: "wayfinding", icon: "📍" },
+  { id: "wayfinding", icon: "𖤣" }, // "📍" },
   { id: "faq", icon: "?" },
-  { id: "notices", icon: "📋" },
-  { id: "events", icon: "📅" },
+  { id: "home", icon: "🏠︎" }, //"⌂" }, // swapped home to middle, suggested in demo
+  { id: "notices", icon: "!" }, //"📋" },
+  { id: "events", icon: "🗓" }, // "📅" }, // 🗓 converts to 📅, need another to keep uniform
 ] as const;
 
 export type PageId = (typeof PAGES)[number]["id"];
 export type ViewId = PageId | "labs" | "professors" | "coop" | "feedback";
 
-const NAV_KEYS: Record<PageId, "home" | "find" | "faq" | "notices" | "events"> = {
-  home: "home",
-  wayfinding: "find",
-  faq: "faq",
-  notices: "notices",
-  events: "events",
-};
+const NAV_KEYS: Record<PageId, "home" | "find" | "faq" | "notices" | "events"> =
+  {
+    home: "home",
+    wayfinding: "find",
+    faq: "faq",
+    notices: "notices",
+    events: "events",
+  };
 
 interface KioskLayoutProps {
   currentPage: PageId;

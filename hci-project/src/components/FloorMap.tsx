@@ -9,9 +9,6 @@ interface FloorMapProps {
 const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
   const stroke = "#000000";
 
-  //const SCALE_X = 1181 / 600;
-  //const SCALE_Y = 721 / 700;
-
   // Highlight selected room
   const roomFill = (id: string) =>
     destinationRoom === id ? "var(--kiosk-accent)" : "#ffffff";
@@ -21,6 +18,10 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
 
   // Handle click with UX feedback
   const handleRoomClick = (id: string) => {
+    console.log("Clicked:", id);
+    console.log("Node exists:", !!nodes[id]);
+    console.log("Neighbors:", nodes[id]?.neighbors);
+
     if (isNavigable(id)) {
       onClick?.(id);
     } else {
@@ -28,36 +29,26 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
     }
   };
 
-  /*
-  const handleRoomClick = (id: string) => {
-  if (!nodes[id]) return; // HARD STOP (prevents any crash)
-  onClick?.(id);
-  };
-  */
+  const OFFSET_X = 185;
+  const OFFSET_Y = 80;
+
+  const transformNode = (node: { x: number; y: number }) => ({
+    x: node.x + OFFSET_X,
+    y: node.y + OFFSET_Y,
+  });
 
   // Safe path calculation
   const pathNodes =
-    destinationRoom && nodes[destinationRoom] && nodes["kiosk"]
+    destinationRoom && nodes[destinationRoom] // && nodes["kiosk"]
       ? findPath("kiosk", destinationRoom)
       : [];
 
   const pathD = pathNodes
-    .map((node, i) =>
-      i === 0
-        ? `M ${node.x + 185} ${node.y + 80}`
-        : `L ${node.x + 185} ${node.y + 80}`,
-    )
-    .join(" ");
-
-  /*
-  const pathD = pathNodes
     .map((node, i) => {
-      const x = node.x * SCALE_X;
-      const y = node.y * SCALE_Y;
-      return i === 0 ? `M ${x} ${y}` : `L ${x} ${y}`;
+      const p = transformNode(node);
+      return i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`;
     })
     .join(" ");
-    */
 
   return (
     <svg
@@ -80,7 +71,7 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
         */}
 
         {/* TEMPORY BOX FOR TESTING */}
-        {/*}<rect x={0} y={0} width={801} height={721} stroke={stroke} />*/}
+        {/* <rect x={0} y={0} width={801} height={721} stroke={stroke}/> */}
 
         {/* Left column + stairs */}
         <path
@@ -211,9 +202,6 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
         />
       </g>
 
-      {/* Kiosk */}
-      <circle cx={180} cy={100} r={8} fill="var(--kiosk-accent)" />
-
       {/* Elevator */}
       <rect
         x={320}
@@ -316,18 +304,17 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
         }}
         onClick={() => handleRoomClick("hallway-left")}
       />
-      {/* FIX HERE */}
       <rect
         x={580}
         y={80}
         width={220}
         height={40}
-        fill={roomFill("hallway-right")}
+        fill={roomFill("hall-seats-1f")}
         stroke={stroke}
         style={{
-          cursor: isNavigable("hallway-right") ? "pointer" : "not-allowed",
+          cursor: isNavigable("hall-seats-1f") ? "pointer" : "not-allowed",
         }}
-        onClick={() => handleRoomClick("hallway-right")}
+        onClick={() => handleRoomClick("hall-seats-1f")}
       />
 
       {/* Top Exit */}
@@ -336,12 +323,12 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
         y={80}
         width={60}
         height={40}
-        fill={roomFill("top-entrance")}
+        fill={roomFill("exit-lot-b")}
         stroke={stroke}
         style={{
-          cursor: isNavigable("top-entrance") ? "pointer" : "not-allowed",
+          cursor: isNavigable("exit-lot-b") ? "pointer" : "not-allowed",
         }}
-        onClick={() => handleRoomClick("top-entrance")}
+        onClick={() => handleRoomClick("exit-lot-b")}
       />
       <path
         d="M 160 120 L 180 120 L 180 180 L 0 180 L 0 80 L 160 80 Z"
@@ -353,29 +340,39 @@ const FloorMap: React.FC<FloorMapProps> = ({ destinationRoom, onClick }) => {
         onClick={() => handleRoomClick("top-exit")}
       />
 
-      {/* Path */}
-      {pathNodes.length > 0 && (
-        <path
-          d={pathD}
-          fill="none"
-          stroke="var(--kiosk-accent)"
-          strokeWidth={4}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="8 6"
-        />
-      )}
+      {/* Kiosk */}
+      <circle cx={290} cy={175} r={8} fill="var(--kiosk-accent)" />
 
-      {/* Debug nodes (optional) */}
-      {pathNodes.map((node, i) => (
-        <circle
-          key={i}
-          cx={node.x + 185} // cx={node.x * SCALE_X}
-          cy={node.y + 80} // cy={node.y * SCALE_Y}
-          r={4}
-          fill="var(--kiosk-accent)"
-        />
-      ))}
+      <g transform="translate(185, 80)">
+        {pathNodes.length > 0 && (
+          <path
+            d={pathNodes
+              .map((node, i) =>
+                i === 0 ? `M ${node.x} ${node.y}` : `L ${node.x} ${node.y}`,
+              )
+              .join(" ")}
+            fill="none"
+            stroke="var(--kiosk-accent)"
+            strokeWidth={4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray="8 6"
+          />
+        )}
+
+        {/* FOR DEBUGGING (disable for final) */}
+        {/* }
+        {pathNodes.map((node, i) => (
+          <circle
+            key={i}
+            cx={node.x}
+            cy={node.y}
+            r={4}
+            fill="var(--kiosk-accent)"
+          />
+        ))}
+          */}
+      </g>
     </svg>
   );
 };
