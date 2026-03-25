@@ -47,6 +47,44 @@
 */
 
 /* Kiosk layout – bottom nav (CS3025-style), HCI red & white theme */
+/* Fill one viewport: header + main + nav always visible (no page-level scroll). */
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+@supports (height: 100dvh) {
+  html {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: none;
+}
+
+@supports (height: 100dvh) {
+  body {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+#root {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 :root {
   --kiosk-accent: red;
   --kiosk-accent-hover: #a81830;
@@ -62,9 +100,12 @@
 }
 
 .kiosk {
-  min-height: 100vh;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: var(--kiosk-bg);
 }
 
@@ -148,9 +189,14 @@
 .wayfinding-screen {
   flex: 1;
   min-height: 0;
+  width: 100%;
+  max-width: 100%;
   position: relative;
-  display: flex;
-  flex-direction: column;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(220px, min(38vw, 400px)) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
 }
 
 .building-map-wrap {
@@ -196,16 +242,22 @@
 }
 
 .wayfinding-overlay {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 10;
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
   padding: 0.75rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   width: 100%;
-  max-width: 520px;
+  max-width: none;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  margin: 0.5rem 0 0.5rem 0.5rem;
   background: rgba(255, 255, 255, 0.96);
   border-radius: 14px;
   border: 2px solid var(--kiosk-border);
@@ -217,6 +269,50 @@
   font-size: 0.9rem;
   color: var(--kiosk-accent);
   font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.first-floor-transit {
+  margin: 0 0 0.25rem;
+}
+
+.first-floor-transit-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #333;
+}
+
+.first-floor-transit-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.first-floor-transit-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.first-floor-transit-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--kiosk-accent);
 }
 
 .access-badge {
@@ -250,7 +346,9 @@
 }
 
 .wayfinding-search {
-  min-width: 320px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .wayfinding-overlay .overlay-panel {
@@ -715,7 +813,7 @@ border-color: black;
   justify-content: center;
 }
 
-{/* animated pathing */}
+/* animated pathing */
 .nav-path {
   animation: flow 1s linear infinite;
   filter: drop-shadow(0 0 4px var(--kiosk-accent));
@@ -730,17 +828,71 @@ border-color: black;
   }
 }
 
-.wayfinding-screen {
+.map-container {
+  grid-column: 2;
+  grid-row: 1;
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.5rem 0.5rem;
+  box-sizing: border-box;
+}
+
+.wayfinding-map-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
   overflow: hidden;
 }
 
-.map-container {
-  position: absolute;
-  inset: 0; /* fills screen */
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.wayfinding-map-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(0.9rem, 1.8vw, 1.25rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.wayfinding-map-frame .wayfinding-floor-svg {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100% - 2rem);
+}
+
+@media (max-width: 720px) {
+  .wayfinding-screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .wayfinding-overlay {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: min(42vh, 320px);
+    margin: 0.35rem;
+  }
+
+  .map-container {
+    grid-column: 1;
+    grid-row: 2;
+  }
 }

@@ -1,6 +1,7 @@
 import type { ViewId } from "./KioskLayout";
 import type { translations } from "../translations";
 import type { Lang } from "../translations";
+import { getPeople } from "../data/mockData";
 
 interface PeopleProps {
   t: (typeof translations)[Lang];
@@ -8,7 +9,8 @@ interface PeopleProps {
 }
 
 export function People({ t, onNavigate }: PeopleProps) {
-  const { title, hint, items } = t.professors;
+  const { title, hint } = t.professors;
+  const items = getPeople();
   return (
     <div className="screen">
       <button type="button" className="back-to-home" onClick={() => onNavigate("home")}>
@@ -21,11 +23,16 @@ export function People({ t, onNavigate }: PeopleProps) {
           <li key={p.id} className="notice-item">
             <h3 className="notice-title">{p.name}</h3>
             <p className="notice-body">
-              {p.role} — {p.office}
+              {t.professors.rolesById?.[p.id] ?? p.role} — {p.office}
             </p>
-            <p className="notice-date" style={{ marginTop: "0.35rem", marginBottom: 0, fontSize: "0.95rem" }}>
-              {p.email}
-            </p>
+            {p.email?.trim() ? (
+              <p
+                className="notice-date"
+                style={{ marginTop: "0.35rem", marginBottom: 0, fontSize: "0.95rem" }}
+              >
+                {p.email}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>

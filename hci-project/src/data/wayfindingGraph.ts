@@ -66,7 +66,7 @@ export const nodes = {
 // const SCALE_X = 1121 / 600; // replace 600 with your draw.io width
 // const SCALE_Y = 721 / 400;  // replace 400 with your draw.io height
 
-export const nodes = {
+export const nodes: Record<string, Node> = {
   "2": {
     "id": "2",
     "x": 180,
@@ -207,7 +207,8 @@ export const nodes = {
     "y": 70,
     "neighbors": [
       "hall-right-d",
-      "hall-right-b"
+      "hall-right-b",
+      "306"
     ]
   },
   "hall-right-d": {
@@ -216,7 +217,8 @@ export const nodes = {
     "y": 70,
     "neighbors": [
       "hall-right-e",
-      "hall-right-c"
+      "hall-right-c",
+      "304"
     ]
   },
   "hall-right-e": {
@@ -408,6 +410,22 @@ export const nodes = {
   },
 
   // Classrooms (Right) ----------------------------
+  "304": {
+    "id": "304",
+    "x": 405,
+    "y": 40,
+    "neighbors": [
+      "hall-right-d"
+    ]
+  },
+  "306": {
+    "id": "306",
+    "x": 345,
+    "y": 40,
+    "neighbors": [
+      "hall-right-c"
+    ]
+  },
   "314": {
     "id": "314",
     "x": 135,

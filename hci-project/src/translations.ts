@@ -1,3 +1,7 @@
+import { roomCopy } from "./i18n/roomCopy";
+import { mapLabels } from "./i18n/mapLabels";
+import { peopleRolesFr } from "./i18n/peopleRoles";
+
 export const translations = {
   en: {
     backToHome: "← Back to Home",
@@ -18,13 +22,27 @@ export const translations = {
       faqTitle: "FAQ",
       faqPlaceholder: "Frequently asked questions will appear here.",
     },
+    labels: mapLabels.en,
+    roomData: roomCopy.en,
     wayfinding: {
       searchPlaceholder: "Search room, class, or person...",
       directingTo: "Directing you to:",
+      groundFloorToElevator:
+        "Ground floor — follow the highlighted route to the elevator.",
+      groundFloorToStairs:
+        "Ground floor — follow the highlighted route to the stairs.",
+      mapGroundFloorLevelC: "Ground floor — Level C",
+      mapFirstFloorLevelD: "First floor — Level D",
       accessRequired: "Access required",
       noResults: "No results for",
       floor: "Floor",
       office: "Office",
+      firstFloorTransitPart1:
+        "This destination is not on the ground floor. Take the ",
+      firstFloorTransitOr: " or ",
+      firstFloorTransitPart3:
+        "to reach this level, then choose how you arrived:",
+      floorAccessLegend: "Floor access",
     },
     faq: {
       title: "Frequently asked questions",
@@ -63,11 +81,14 @@ export const translations = {
         { id: "1", name: "ITC 136", description: "Main teaching lab, 80 seats. Open when not in use for classes.", hours: "Mon–Fri 8am–10pm" },
         { id: "2", name: "ITC 217", description: "Programming lab. Reservations available for group work.", hours: "Mon–Fri 9am–6pm" },
         { id: "3", name: "Head Hall 15", description: "Seminar and lab space. Check schedule at door.", hours: "By appointment" },
+        { id: "4", name: "ITD 414", description: "Check schedule at the door.", hours: "See door" },
+        { id: "5", name: "ITD 415", description: "Check schedule at the door.", hours: "See door" },
       ],
     },
     professors: {
       title: "People",
       hint: "Faculty and staff offices.",
+      rolesById: {} as Record<string, string>,
       items: [
         { id: "1", name: "Dr. Jane Smith", role: "Professor", office: "ITC 234", email: "jane.smith@unb.ca" },
         { id: "2", name: "John Doe", role: "Lab Instructor", office: "ITC 215", email: "john.doe@unb.ca" },
@@ -117,13 +138,27 @@ export const translations = {
       faqTitle: "FAQ",
       faqPlaceholder: "Les questions fréquentes apparaîtront ici.",
     },
+    labels: mapLabels.fr,
+    roomData: roomCopy.fr,
     wayfinding: {
       searchPlaceholder: "Rechercher salle, cours ou personne...",
       directingTo: "Direction :",
+      groundFloorToElevator:
+        "Rez-de-chaussée — suivez l'itinéraire mis en évidence vers l'ascenseur.",
+      groundFloorToStairs:
+        "Rez-de-chaussée — suivez l'itinéraire mis en évidence vers l'escalier.",
+      mapGroundFloorLevelC: "Rez-de-chaussée — Niveau C",
+      mapFirstFloorLevelD: "Premier étage — Niveau D",
       accessRequired: "Accès requis",
       noResults: "Aucun résultat pour",
       floor: "Étage",
       office: "Bureau",
+      firstFloorTransitPart1:
+        "Cette destination n'est pas au rez-de-chaussée. Prenez l'",
+      firstFloorTransitOr: " ou l'",
+      firstFloorTransitPart3:
+        "pour atteindre ce niveau, puis indiquez comment vous êtes arrivé :",
+      floorAccessLegend: "Accès aux étages",
     },
     faq: {
       title: "Foire aux questions",
@@ -162,11 +197,14 @@ export const translations = {
         { id: "1", name: "ITC 136", description: "Salle de cours principale, 80 places. Ouvert quand il n'y a pas de cours.", hours: "Lun–ven 8 h – 22 h" },
         { id: "2", name: "ITC 217", description: "Laboratoire de programmation. Réservation possible pour travaux en groupe.", hours: "Lun–ven 9 h – 18 h" },
         { id: "3", name: "Head Hall 15", description: "Salle de séminaire et labo. Horaire affiché à la porte.", hours: "Sur rendez-vous" },
+        { id: "4", name: "ITD 414", description: "Consultez l'horaire affiché à la porte.", hours: "Voir la porte" },
+        { id: "5", name: "ITD 415", description: "Consultez l'horaire affiché à la porte.", hours: "Voir la porte" },
       ],
     },
     professors: {
       title: "Personnel",
       hint: "Bureaux du corps professoral et du personnel.",
+      rolesById: peopleRolesFr,
       items: [
         { id: "1", name: "Dre Jane Smith", role: "Professeure", office: "ITC 234", email: "jane.smith@unb.ca" },
         { id: "2", name: "John Doe", role: "Instructeur de labo", office: "ITC 215", email: "john.doe@unb.ca" },
@@ -197,6 +235,6 @@ export const translations = {
       needMoreTime: "Oui, j'ai besoin de plus de temps",
     },
   },
-} as const;
+};
 
 export type Lang = keyof typeof translations;
