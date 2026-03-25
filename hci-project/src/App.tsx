@@ -95,14 +95,16 @@ function App() {
       >
         {" "}
         {page === "home" && <Home t={t} onNavigate={setPage} />}{" "}
-        {page === "wayfinding" && <Wayfinding t={t} />}{" "}
+        {page === "wayfinding" && <Wayfinding t={t} lang={lang} />}{" "}
         {page === "faq" && <Faq t={t} />}{" "}
         {page === "notices" && <Notices t={t} />}{" "}
         {page === "events" && <Events t={t} />}{" "}
         {page === "labs" && <Labs t={t} onNavigate={setPage} />}{" "}
         {page === "professors" && <People t={t} onNavigate={setPage} />}{" "}
         {page === "coop" && <Coop t={t} onNavigate={setPage} />}{" "}
-        {page === "feedback" && <Feedback t={t} onNavigate={setPage} />}{" "}
+        {page === "feedback" && (
+          <Feedback t={t} onNavigate={setPage} lang={lang} />
+        )}{" "}
       </KioskLayout>{" "}
       {showTimeoutModal && (
         <div className="kiosk-modal-overlay">

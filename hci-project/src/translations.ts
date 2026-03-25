@@ -43,6 +43,7 @@ export const translations = {
       firstFloorTransitPart3:
         "to reach this level, then choose how you arrived:",
       floorAccessLegend: "Floor access",
+      keyboardClose: "Close keyboard",
     },
     faq: {
       title: "Frequently asked questions",
@@ -159,6 +160,7 @@ export const translations = {
       firstFloorTransitPart3:
         "pour atteindre ce niveau, puis indiquez comment vous êtes arrivé :",
       floorAccessLegend: "Accès aux étages",
+      keyboardClose: "Fermer le clavier",
     },
     faq: {
       title: "Foire aux questions",

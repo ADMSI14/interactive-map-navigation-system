@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getRooms, getPeople, getClasses } from "../data/mockData";
 import FloorMap from "./FloorMap";
 import FirstFloorMap from "./FirstFloorMap";
@@ -6,6 +6,7 @@ import { AccessIcon } from "./AccessIcon";
 import { nodes } from "../data/wayfindingGraph";
 import type { translations } from "../translations";
 import type { Lang } from "../translations";
+import KioskOnScreenKeyboard from "./KioskOnScreenKeyboard";
 
 /** Rooms shown on `FirstFloorMap` (search + routing IDs). */
 const FIRST_FLOOR_ROOM_IDS = new Set([
@@ -24,6 +25,7 @@ const WASHROOM_D_ID = "washroom-d";
 
 interface WayfindingProps {
   t: (typeof translations)[Lang];
+  lang: Lang;
 }
 
 function formatDestinationLabel(
@@ -161,7 +163,7 @@ type SearchItem =
   | (ReturnType<typeof getPeople>[number] & { _type: "person" })
   | (ReturnType<typeof getClasses>[number] & { _type: "class" });
 
-export function Wayfinding({ t }: WayfindingProps) {
+export function Wayfinding({ t, lang }: WayfindingProps) {
   const [search, setSearch] = useState("");
   const [destinationRooms, setDestinationRooms] = useState<string[] | null>(
     null,
@@ -174,6 +176,9 @@ export function Wayfinding({ t }: WayfindingProps) {
     "idle" | "ground-preview" | "first-floor"
   >("idle");
   const w = t.wayfinding;
+
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const roomsForSearch = useMemo(() => {
     const raw = getRooms();
@@ -213,6 +218,14 @@ export function Wayfinding({ t }: WayfindingProps) {
     }, 5000);
     return () => clearTimeout(id);
   }, [firstFloorPhase, firstFloorAccess]);
+
+  // Close the on-screen keyboard whenever we actually pick a destination,
+  // even if focus/rehydration events make `onFocus` fire again.
+  useEffect(() => {
+    if (destinationRooms && destinationRooms.length > 0) {
+      setKeyboardOpen(false);
+    }
+  }, [destinationRooms]);
 
   const showFirstFloorMap =
     firstFloorAccess !== null && firstFloorPhase === "first-floor";
@@ -265,7 +278,50 @@ export function Wayfinding({ t }: WayfindingProps) {
     }
   };
 
+  const applySearchEditWithCursor = (nextValue: string, nextCursor: number) => {
+    handleSearchChange(nextValue);
+    // Restore focus + caret on the next frame.
+    window.requestAnimationFrame(() => {
+      const el = searchInputRef.current;
+      if (!el) return;
+      el.focus();
+      try {
+        el.setSelectionRange(nextCursor, nextCursor);
+      } catch {
+        // Some browsers may throw if element isn't ready.
+      }
+    });
+  };
+
+  const insertTextAtCursor = (text: string) => {
+    const el = searchInputRef.current;
+    const start = el?.selectionStart ?? search.length;
+    const end = el?.selectionEnd ?? start;
+
+    const next = search.slice(0, start) + text + search.slice(end);
+    const nextCursor = start + text.length;
+    applySearchEditWithCursor(next, nextCursor);
+  };
+
+  const backspaceAtCursor = () => {
+    const el = searchInputRef.current;
+    const start = el?.selectionStart ?? search.length;
+    const end = el?.selectionEnd ?? start;
+
+    if (start !== end) {
+      // Delete selection.
+      const next = search.slice(0, start) + search.slice(end);
+      applySearchEditWithCursor(next, start);
+      return;
+    }
+
+    if (start <= 0) return;
+    const next = search.slice(0, start - 1) + search.slice(end);
+    applySearchEditWithCursor(next, start - 1);
+  };
+
   const handleSelect = (item: SearchItem) => {
+    setKeyboardOpen(false);
     const roomName = getRoomName(item, item._type);
     const destIds = toFloorMapIds(roomName, t);
     if (destIds.length === 0) return;
@@ -378,7 +434,10 @@ export function Wayfinding({ t }: WayfindingProps) {
             )}
           </p>
         )}
-        <div className="search-row">
+        <div
+          className="search-row"
+          onPointerDown={() => setKeyboardOpen(true)}
+        >
           <input
             type="text"
             className="kiosk-input wayfinding-search"
@@ -386,6 +445,11 @@ export function Wayfinding({ t }: WayfindingProps) {
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
             aria-label={w.searchPlaceholder}
+            ref={searchInputRef}
+            onFocus={() => setKeyboardOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") setKeyboardOpen(false);
+            }}
           />
         </div>
         {search.trim() && (
@@ -435,6 +499,30 @@ export function Wayfinding({ t }: WayfindingProps) {
           </div>
         )}
       </div>
+
+      <KioskOnScreenKeyboard
+        lang={lang}
+        open={keyboardOpen}
+        closeLabel={w.keyboardClose}
+        onClose={() => setKeyboardOpen(false)}
+        onKey={(k) => {
+          if (k.kind === "enter") {
+            setKeyboardOpen(false);
+            return;
+          }
+          if (k.kind === "backspace") {
+            backspaceAtCursor();
+            return;
+          }
+          if (k.kind === "space") {
+            insertTextAtCursor(" ");
+            return;
+          }
+          if (k.kind === "char") {
+            insertTextAtCursor(k.value);
+          }
+        }}
+      />
     </div>
   );
 }
