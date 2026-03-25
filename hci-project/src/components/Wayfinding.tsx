@@ -19,6 +19,9 @@ const FIRST_FLOOR_ROOM_IDS = new Set([
   "423",
 ]);
 
+/** Level-D washrooms (mock room id `"6"`); requires elevator/stairs then `FirstFloorMap`. */
+const WASHROOM_D_ID = "washroom-d";
+
 interface WayfindingProps {
   t: (typeof translations)[Lang];
 }
@@ -31,6 +34,8 @@ function formatDestinationLabel(
   if (/^\d{3}$/.test(destId))
     return FIRST_FLOOR_ROOM_IDS.has(destId) ? `ITD ${destId}` : `ITC ${destId}`;
   if (destId === "study-space") return L.itdStudySpace;
+  if (destId === WASHROOM_D_ID)
+    return t.roomData["6"]?.name ?? "Washroom (D)";
   if (destId === "mens-wash") return L.maleWashroom;
   if (destId === "womens-wash") return L.femaleWashroom;
   if (destId === "stairs-entry") return L.stairs;
@@ -71,6 +76,16 @@ function toFloorMapIds(
     lower === L.studySpace.toLowerCase()
   ) {
     return ["study-space"];
+  }
+
+  // Washroom (C) — ground floor only (same map as kiosk)
+  if (/washroom\s*\(\s*c\s*\)/i.test(s) || /toilettes\s*\(\s*c\s*\)/i.test(s)) {
+    return ["mens-wash", "womens-wash"];
+  }
+
+  // Washroom (D) / Toilettes (D) — level D (first floor); elevator/stairs required
+  if (/washroom\s*\(\s*d\s*\)/i.test(s) || /toilettes\s*\(\s*d\s*\)/i.test(s)) {
+    return [WASHROOM_D_ID];
   }
 
   // Female toilets before male (substring traps: "female" contains "male", "women" contains "men")
@@ -123,7 +138,10 @@ function isFirstFloorDestination(ids: string[] | null): boolean {
   return Boolean(
     ids?.length &&
       ids.every(
-        (id) => FIRST_FLOOR_ROOM_IDS.has(id) || id === "study-space",
+        (id) =>
+          FIRST_FLOOR_ROOM_IDS.has(id) ||
+          id === "study-space" ||
+          id === WASHROOM_D_ID,
       ),
   );
 }
@@ -205,7 +223,9 @@ export function Wayfinding({ t }: WayfindingProps) {
     ? firstFloorAccess === "elevator"
       ? ["elevator"]
       : ["stairs-entry"]
-    : destinationRooms;
+    : destinationRooms?.includes(WASHROOM_D_ID) && firstFloorAccess === null
+      ? null
+      : destinationRooms;
 
   const awaitingFirstFloorTransit =
     isFirstFloorDestination(destinationRooms) && firstFloorAccess === null;
@@ -270,7 +290,11 @@ export function Wayfinding({ t }: WayfindingProps) {
           {showFirstFloorMap ? (
             <FirstFloorMap
               povOrigin={firstFloorAccess!}
-              destinationRooms={destinationRooms}
+              destinationRooms={
+                destinationRooms?.includes(WASHROOM_D_ID)
+                  ? ["mens-wash", "womens-wash"]
+                  : destinationRooms
+              }
               mapLabels={L}
               onClick={(roomId: string) => setDestinationRooms([roomId])}
             />

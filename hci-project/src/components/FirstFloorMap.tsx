@@ -96,6 +96,26 @@ function buildHallwayRouteD(
     return `${d} L ${SPINE_X} ${yNorthHall} L ${destX} ${yNorthHall} L ${destX} ${destY}`;
   }
 
+  // Level-D washrooms: hall between male/female toilet labels (corridor y≈252), not through rooms
+  if (destId === "washroom-d") {
+    const midX = 358;
+    const midY = 252;
+    return `${d} L ${SPINE_X} ${midY} L ${midX} ${midY}`;
+  }
+
+  // Level-D washrooms (when we draw routes to each toilet separately):
+  // end at the corridor edges, not on the elevator boundary.
+  if (destId === "womens-wash") {
+    // Female toilet polygon spans x=200..260; corridor edge is x=260.
+    return `${d} L ${SPINE_X} ${destY} L 260 ${destY}`;
+  }
+  if (destId === "mens-wash") {
+    // Avoid crossing the elevator rectangle band (y≈240..280, x=320..440).
+    // Go north to the hallway (y aligned with the elevator POV), move east, then come south.
+    const yNorthHall = POV_BY_ORIGIN.elevator.cy;
+    return `${d} L ${SPINE_X} ${yNorthHall} L 440 ${yNorthHall} L 440 ${destY}`;
+  }
+
   if (LEFT_STACK_ROOM_IDS.has(destId)) {
     return `${d} L ${SPINE_X} ${destY} L ${DOOR_X_LEFT} ${destY}`;
   }
@@ -305,18 +325,38 @@ export default function FirstFloorMap({
   const pov = POV_BY_ORIGIN[povOrigin];
 
   const activeDestinations = (destinationRooms ?? []).filter(Boolean);
-  const routeDestId = activeDestinations[0];
-  const routeLabel = routeDestId ? labelById[routeDestId] : undefined;
+  const isWashroomDPair =
+    activeDestinations.includes("mens-wash") &&
+    activeDestinations.includes("womens-wash") &&
+    activeDestinations.length === 2;
+  const routePathsD = useMemo(() => {
+    if (!activeDestinations.length) return [];
 
-  const routePathD = useMemo(() => {
-    if (!routeLabel || !routeDestId) return null;
-    return buildHallwayRouteD(
-      povOrigin,
-      routeLabel.x,
-      routeLabel.y,
-      routeDestId,
-    );
-  }, [povOrigin, routeLabel, routeDestId]);
+    // Level-D washrooms: draw 2 routes (to male + female) but keep them corridor-only.
+    if (isWashroomDPair) {
+      const male = AREA_LABEL_COORDS_FF.find((c) => c.id === "mens-wash");
+      const female = AREA_LABEL_COORDS_FF.find((c) => c.id === "womens-wash");
+      if (!male || !female) return [];
+      return [
+        buildHallwayRouteD(povOrigin, male.x, male.y, "mens-wash"),
+        buildHallwayRouteD(povOrigin, female.x, female.y, "womens-wash"),
+      ];
+    }
+
+    const destId = activeDestinations[0];
+    if (!destId) return [];
+
+    if (destId === "washroom-d") {
+      return [buildHallwayRouteD(povOrigin, 358, 252, "washroom-d")];
+    }
+
+    const routeLabel = labelById[destId];
+    if (!routeLabel) return [];
+
+    return [
+      buildHallwayRouteD(povOrigin, routeLabel.x, routeLabel.y, destId),
+    ];
+  }, [activeDestinations, isWashroomDPair, povOrigin, labelById]);
 
   const roomFill = (id: string) =>
     activeDestinations.includes(id) ? "var(--kiosk-accent)" : "#ffffff";
@@ -484,19 +524,23 @@ export default function FirstFloorMap({
       />
 
       {/* Route from entry (elevator or stairs) to destination — follows corridors */}
-      {routePathD ? (
-        <path
-          d={routePathD}
-          fill="none"
-          stroke="var(--kiosk-accent)"
-          strokeWidth={4}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="8 6"
-          opacity={0.9}
-          style={{ pointerEvents: "none" }}
-        />
-      ) : null}
+      {routePathsD.length > 0
+        ? routePathsD.map((d, idx) => (
+            <path
+              key={idx}
+              d={d}
+              fill="none"
+              stroke="var(--kiosk-accent)"
+              strokeWidth={4}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="8 6"
+              strokeDashoffset={idx * 6}
+              opacity={0.9}
+              style={{ pointerEvents: "none" }}
+            />
+          ))
+        : null}
 
       {/* Feature icons */}
       <FeatureIconWrap x={380} y={238} size={28}>
